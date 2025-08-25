@@ -1,0 +1,44 @@
+body {
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 350px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.dropdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.select_container {
+  display: flex;
+  align-items: center;
+}
+
+.select_container img {
+  width: 40px;
+  height: 30px;
+  margin-right: 10px;
+}
+
+select {
+  padding: 5px;
+}
+
+.msg {
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+.BUTTON {
+  padding: 10px 20px;
+  cursor: pointer;
+}

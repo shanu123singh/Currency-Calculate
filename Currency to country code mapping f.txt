@@ -1,0 +1,80 @@
+// Currency to country code mapping for flag display
+const countryList = {
+    USD: "US",
+    INR: "IN",
+    EUR: "EU",
+    GBP: "GB",
+    JPY: "JP",
+    AUD: "AU",
+    CAD: "CA",
+    CHF: "CH",
+    CNY: "CN",
+    NZD: "NZ"
+    // Add more as needed
+};
+const Base_URL=`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@2024-03-06/v1/currencies/eur.json`;
+
+// Select all dropdown <select> elements
+const dropdowns = document.querySelectorAll(".dropdown select");
+const button=document.querySelectorAll("from Button");
+const fromCurr=document.querySelector(".from select");
+const toCurr=document.querySelector(".to select");
+const msg=document.querySelector(".msg");
+
+// Populate dropdowns with currency options and attach flag updater
+dropdowns.forEach((select) => {
+    for (let currCode in countryList) {
+        const newOption = document.createElement("option");
+        newOption.value = currCode;
+        newOption.innerText = currCode;
+
+        // Set default selections
+        if (select.name === "from_currency" && currCode === "USD") {
+            newOption.selected = true;
+        } else if (select.name === "to_currency" && currCode === "INR") {
+            newOption.selected = true;
+        }
+
+        select.appendChild(newOption);
+    }
+
+    // Set initial flag image on page load
+    updateFlag(select);
+
+    // Update flag on change
+    select.addEventListener("change", (event) => {
+        updateFlag(event.target);
+    });
+});
+
+// Function to update flag image based on selected currency
+function updateFlag(element) {
+    const selectedCurrency = element.value;
+    const countryCode = countryList[selectedCurrency];
+    const img = element.parentElement.querySelector("img");
+
+    if (img && countryCode) {
+        img.src = `https://flagsapi.com/${countryCode}/flat/64.png`;
+    }
+}
+button.addEventListener("click",(evt)=>{
+    evt.preventDefault();
+    updateExchangeRate();
+});
+const updateExchangeRate=()=>{
+
+
+    let amount=document.querySelectorAll(".amount");
+    let amountval=amount.values;
+    if(amountval=="" || amount<1){
+        amountval=1;
+    }
+}
+    
+    const URL=`Base_URL/&{fromCurr.value.toLowerCase()}/&{toCurr.value.toLowerCase}.json`;
+    let response=await fetch(URL);
+    let data=await response.json();
+    let rate=data[toCurr.value.toLowerCase()];
+    let finalAmount=amount*rate;
+    msg.innerText=`${amountval} ${fromCurr}=${finalAmount} ${toCurr}`;
+});
